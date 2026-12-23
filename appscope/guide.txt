@@ -1,0 +1,38 @@
+FIRST-TIME SETUP
+ 1. Plug the Ethernet cable into the laptop and check that it has internet.
+    A second phone with USB tethering also works. It cannot be the test phone: once that phone joins the
+    hotspot it would be using its own internet in a circle. Start the hotspot again if you replug its cable.
+ 2. Start the hotspot (you will be asked for your Ubuntu password) and join it from the phone.
+ 3. On the phone, turn OFF mobile data and any VPN. Set Private DNS to Off or Automatic.
+    If mobile data stays on, a blocked app can quietly keep working through the SIM.
+ 4. For exact app detection, turn on Developer options > USB debugging, connect the phone by USB and accept
+    the prompt on its screen. Without USB, all traffic in a capture is counted for the app you selected.
+
+ANALYZE AN APP
+ 1. Close all apps, click "Record background" and leave the phone idle for 5 to 10 minutes. Do this once.
+    Those hosts are then hidden, so mostly app traffic remains.
+ 2. Choose the app in the App box (type to search), click "Start capture", and use every feature of the app that matters: sign in,
+    lists, images, payments, calls. The table fills in live, sorted by traffic.
+ 3. Click "Block" on any row while you use the app. Open connections are cut at once.
+    Select a row to block its whole domain or one of its IP addresses instead.
+
+FIND WHICH HOST BREAKS THE APP
+ 1. Capture the app, then open "Block test" and start it. One host is blocked at a time.
+ 2. Use the app, then answer: works, partly works, or broken.
+    The tool tells you if the phone has really tried the host. Until it has, "works" proves nothing.
+ 3. Prove the result: put the required hosts in the block list, change the mode to "Allow ONLY the listed
+    items", and the app should still work.
+
+THE MATCH COLUMN
+ Confirmed   Android itself reported that this app owns the connection.
+ Likely      The same host was confirmed for this app on another connection.
+ Session     No USB: counted for the app you are capturing.
+ Guess       The app was on screen at that time, but nothing proves that it is the owner.
+
+GOOD TO KNOW
+ - HTTPS hides the path, so you see and block https://api.example.com, not /v1/login. Plain HTTP shows it all.
+ - A block applies to the whole phone, not only to one app.
+ - Blocking an IP also hits every other host on that address. The tool shows which ones it has seen.
+ - "Failing" means something other than this tool stopped it: your firewall, DNS, or the server itself.
+   To find your company's blocks, the laptop's Ethernet must be on the company network.
+ - Closing the tool removes the hotspot and all of its firewall rules.
